@@ -79,8 +79,9 @@ You should now see the SSID being broardcasst as a hotspot, use Ctrl+C to stop t
 `dhcp-range=172.24.1.50,172.24.1.150,12h` <p>
 <p>
 ## Step 6 - Setup ipv4 forwarding
-**Run command** sudo nano /etc/sysctl.conf
-remove “#” from line net.ipv4.ip_forward=1 and save
+**Run command** `sudo nano /etc/sysctl.conf`
+**Un-comment and change to match the following line** <p>
+`net.ipv4.ip_forward=1 and save`
 <p>
 **Run command** `sudo sh –c “echo 1 > /proc/sys/net/ipv4/ip_forward”`
 <p>
@@ -90,7 +91,7 @@ remove “#” from line net.ipv4.ip_forward=1 and save
 **Run command** `sudo iptables –A FORWARD -i wlan0 –o eth0 –j ACCEPT` <p>
 <p>
 ### Confirm configuration
-**Run command** sudo iptables –t nat –S(should show the below)
+**Run command** `sudo iptables –t nat –S` (output should match below)
 <p>
 `-P PREROUTING ACCEPT` <p>
 `-P INPUT ACCEPT` <p>
@@ -98,31 +99,26 @@ remove “#” from line net.ipv4.ip_forward=1 and save
 `-P POSTROUTING ACCEPT` <p>
 `-A POSTROUTING –o eth0 –j MASQUERADE` <p>
 <p>
-**Run command** sudo iptables –S
+**Run command** `sudo iptables –S` (output should match below)
 <p>
 `-P INPUT ACCEPT` <p>
 `-P FORWARD ACCEPT` <p>
 `-P OUTPUT ACCEPT` <p>
 `-A FORWARD –i eth0 –o wlan0 –m state --state RELATED,ESTABLISHED –j ACCEPT` <p>
 `-A FORWARD –i wlan0 –o eth0 –j ACCEPT` <p>
-
-*now to have them applied every reboot
-
+<p>
+## Step 8 - Apply NAT rules and apply to DHCP at boot
 **Run command** `sudo sh –c “iptables-save > /etc/iptables.ipv4.nat”` <p>
-
-*create file to get dhcpcd to run what we just created
-
+<p>
 **Run command** `sudo nano /lib/dhcpcd/dhcpcd-hooks/70-ipv4-nat` <p>
-*type the below and save
+**Add lines below to the file** <p>
 `iptables-restore < /etc/iptables.ipv4.nat` <p>
 <p>
-You can check without rebooting via below commands: <p>
+### Confirm configuration
 **Run command** `sudo service hostapd start` <p>
 **Run command** `sudo service dnsmasq start` <p>
 <p>
-*you should now be able to see your SSID, connect and get traffic. Will admit I always had to reboot to get it to work. I also like to reboot as the boot menu lets you know about obvious errors.
-<p>
-### Reboot and connect to SSID
+**Reboot if needed and connect to SSID**
 
 
 
