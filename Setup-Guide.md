@@ -119,10 +119,3 @@ You should now see the SSID being broardcasst as a hotspot, use Ctrl+C to stop t
 **Run command** `sudo service dnsmasq start` <p>
 <p>
 **Reboot if needed and connect to SSID**
-
-
-
-
-
-## Sources
-[hackaday.io](https://hackaday.io/project/10638-raspberry-pi-3-wifi-access-point)
